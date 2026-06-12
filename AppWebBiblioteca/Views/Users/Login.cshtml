@@ -1,0 +1,43 @@
+﻿@model AppWebBiblioteca.Models.User;
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Login</h1>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4">
+            @* Formulario para el proceso de login *@
+            <form asp-controller="Users" asp-action="Login" id="FormularioLogin">
+                @if (TempData["MensajeLogin"] != null)
+                {
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <strong>Mensaje !</strong> @TempData["MensajeLogin"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" arial-label="Close"></button>
+                    </div>    
+                }
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                @* soliciturd de password *@
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                    ¿No tienes una cuenta?
+                    <a asp-controller="Users" asp-action="Register">Cree una.</a>
+                </div>
+                @* boton para ejecutar el post del formulario *@
+                <div class="col-auto">
+                    <input type="submit" value="Aceptar" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-4"></div>
+    </div>
+</div>
+
